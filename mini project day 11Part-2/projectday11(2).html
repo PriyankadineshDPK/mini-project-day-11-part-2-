@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Projectday-11(part-2)</title>
+    <style>
+        /*Mini Project-8*/
+
+.image-gallery {
+    display: flex;
+    gap: 20px;
+}
+.image-wrapper {
+    position: relative; 
+    overflow: hidden; 
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.image-wrapper img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease; 
+}
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.7); 
+    color: white;
+    padding: 15px;
+    text-align: center;
+    opacity: 0; 
+    visibility: hidden;
+    transform: translateY(100%); 
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+.image-wrapper:hover .image-caption {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0); 
+}
+.image-wrapper:hover img {
+    transform: scale(1.05);
+}
+@media (max-width: 768px) {
+    .image-gallery {
+        flex-direction: column;
+    }
+    
+    .image-caption {
+        position: static; 
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        background-color: #333; 
+    }
+    
+    .image-wrapper:hover .image-caption {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .image-wrapper img {
+         margin-bottom: -5px; 
+    }
+    
+    .image-wrapper:hover img {
+        transform: scale(1); 
+    }
+}/*Mini Project-1*/
+ /*Mini Project-1*/
+header {
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+main {
+    padding: 20px;
+}
+.fab {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: #007BFF; 
+    color: white;
+    border: none;
+    border-radius: 50%; 
+    font-size: 2em;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.3s;
+    z-index: 1000;
+}
+
+.fab:hover {
+    background-color: #0056b3; 
+    transform: scale(1.05);
+}
+@media (max-width: 600px) {
+    .fab {
+        right: 50%;
+        transform: translateX(50%); 
+        width: 50px;
+        height: 50px;
+        font-size: 1.5em;
+        bottom: 15px; 
+    }
+.fab:hover {
+        transform: translateX(50%) scale(1.05);
+    }
+}
+    </style>
+</head>
+<body>
+     <h3>Mini Project-1</h3>
+    <header>
+        <h1>Floating Action Button Demo</h1>
+    </header>
+    <main>
+        <p>Scroll down to see the button stay fixed in the corner.</p>
+        <div style="height: 100vh;"></div>
+        <p>More content here...</p>
+        <div style="height: 50vh;"></div>
+    </main>
+    <button class="fab" onclick="alert('Action performed!')">
+        +
+    </button><hr>
+    
+  <h3>Mini Project-8 </h3>
+    <div class="image-gallery">
+        <div class="image-wrapper">
+            <img src="rose.jpg" alt="Sample Image">
+            <div class="image-caption">
+                <h4>Beautiful Flower</h4>
+                <p>Nice feel to see the flower</p>
+            </div>
+        </div>
+
+        <div class="image-wrapper">
+            <img src="r-2.jpg" alt="Another Sample Image">
+            <div class="image-caption">
+                <h4>Roses</h4>
+              <p>A Bunch of rose is beautiful</p>
+            </div>
+        </div>
+    </div>   
+</body>
+</html>
